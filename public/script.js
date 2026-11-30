@@ -76,7 +76,7 @@ function switchView(targetId) {
     navTabs.forEach(tab => {
         const active = tab.getAttribute('data-target') === targetId;
         if (tab.closest('.nav-links')) {
-            tab.style.color = active ? '#ffffff' : '#6b6455';
+            tab.style.color = active ? '#ffffff' : 'var(--muted)';
             tab.style.fontWeight = active ? '600' : '400';
         }
     });
@@ -114,18 +114,18 @@ function loadScanHistory() {
 
     const reports = getHistory();
     if (reports.length === 0) {
-        out.innerHTML = '<p style="color: #6b6455;">No recent scan history found. Run your first audit to see it logged here!</p>';
+        out.innerHTML = '<p style="color: var(--muted);">No recent scan history found. Run your first audit to see it logged here!</p>';
         return;
     }
 
     let html = `
         <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
-            <button id="clearHistoryBtn" style="padding:6px 12px; background:#17130f; color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:13px;">Clear history</button>
+            <button id="clearHistoryBtn" style="padding:6px 12px; background:var(--dark-surface); color:var(--on-dark); border:none; border-radius:6px; cursor:pointer; font-size:13px;">Clear history</button>
         </div>
         <div style="overflow-x:auto;">
         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
             <thead>
-                <tr style="border-bottom: 1px solid #17130f; color: #6b6455;">
+                <tr style="border-bottom: 1px solid var(--ink); color: var(--muted);">
                     <th style="padding: 10px;">Target URL</th>
                     <th style="padding: 10px;">Score</th>
                     <th style="padding: 10px;">Issues</th>
@@ -136,11 +136,11 @@ function loadScanHistory() {
 
     reports.forEach(r => {
         html += `
-            <tr style="border-bottom: 1px solid #d9d2c3;">
-                <td style="padding: 10px; word-break: break-all;"><a href="${safeHref(r.url)}" target="_blank" rel="noopener noreferrer" style="color: #5b3fd1; text-decoration: none;">${escapeHtml(r.url)}</a></td>
+            <tr style="border-bottom: 1px solid var(--line);">
+                <td style="padding: 10px; word-break: break-all;"><a href="${safeHref(r.url)}" target="_blank" rel="noopener noreferrer" style="color: var(--link); text-decoration: none;">${escapeHtml(r.url)}</a></td>
                 <td style="padding: 10px; font-weight: bold; color: ${scoreColor(r.score)};">${escapeHtml(r.score)}/100</td>
-                <td style="padding: 10px; color: #3a352c;">${(r.issues || []).length}</td>
-                <td style="padding: 10px; color: #6b6455;">${escapeHtml(new Date(r.created_at).toLocaleString())}</td>
+                <td style="padding: 10px; color: var(--text-2);">${(r.issues || []).length}</td>
+                <td style="padding: 10px; color: var(--muted);">${escapeHtml(new Date(r.created_at).toLocaleString())}</td>
             </tr>`;
     });
 
@@ -186,9 +186,9 @@ function issueKey(i) {
 }
 
 function issueListHtml(list, color) {
-    if (list.length === 0) return '<p style="color:#6b6455; font-size:13px; margin:0;">None</p>';
+    if (list.length === 0) return '<p style="color:var(--muted); font-size:13px; margin:0;">None</p>';
     return list.map(i =>
-        `<div style="padding:8px 10px; margin-bottom:6px; background:#f3eee3; border-left:3px solid ${color}; border-radius:4px; font-size:13px;">
+        `<div style="padding:8px 10px; margin-bottom:6px; background:var(--paper-2); border-left:3px solid ${color}; border-radius:4px; font-size:13px;">
             <strong>[${escapeHtml(i.severity)}] ${escapeHtml(i.type)}</strong>: ${escapeHtml(i.message)}
         </div>`).join('');
 }
@@ -208,7 +208,7 @@ document.getElementById('runComparisonBtn').addEventListener('click', () => {
     }
 
     const scoreDiff = scanB.score - scanA.score;
-    const diffColor = scoreDiff > 0 ? '#1a7f37' : scoreDiff < 0 ? '#d1242f' : '#6b6455';
+    const diffColor = scoreDiff > 0 ? '#1a7f37' : scoreDiff < 0 ? '#d1242f' : 'var(--muted)';
 
     const issuesA = scanA.issues || [];
     const issuesB = scanB.issues || [];
@@ -220,21 +220,21 @@ document.getElementById('runComparisonBtn').addEventListener('click', () => {
     const remaining = issuesB.filter(i => keysA.has(issueKey(i)));
 
     output.innerHTML = `
-        <div style="background: #fffdf8; padding: 20px; border-radius: 8px; border: 1px solid #17130f; color: #3a352c;">
-            <h3 style="margin-bottom: 15px; color:#17130f;">Comparison Summary</h3>
+        <div style="background: var(--paper); padding: 20px; border-radius: 8px; border: 1px solid var(--ink); color: var(--text-2);">
+            <h3 style="margin-bottom: 15px; color:var(--ink);">Comparison Summary</h3>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px;">
-                <div style="background: #f3eee3; padding: 15px; border-radius: 6px;">
-                    <span style="color: #6b6455; font-size: 12px;">Baseline (A)</span>
-                    <h4 style="color: #5b3fd1; margin: 5px 0; word-break: break-all;">${escapeHtml(scanA.url)}</h4>
+                <div style="background: var(--paper-2); padding: 15px; border-radius: 6px;">
+                    <span style="color: var(--muted); font-size: 12px;">Baseline (A)</span>
+                    <h4 style="color: var(--link); margin: 5px 0; word-break: break-all;">${escapeHtml(scanA.url)}</h4>
                     <p>Score: <strong>${escapeHtml(scanA.score)}/100</strong> &middot; ${issuesA.length} issue(s)</p>
                 </div>
-                <div style="background: #f3eee3; padding: 15px; border-radius: 6px;">
-                    <span style="color: #6b6455; font-size: 12px;">Recent (B)</span>
-                    <h4 style="color: #5b3fd1; margin: 5px 0; word-break: break-all;">${escapeHtml(scanB.url)}</h4>
+                <div style="background: var(--paper-2); padding: 15px; border-radius: 6px;">
+                    <span style="color: var(--muted); font-size: 12px;">Recent (B)</span>
+                    <h4 style="color: var(--link); margin: 5px 0; word-break: break-all;">${escapeHtml(scanB.url)}</h4>
                     <p>Score: <strong>${escapeHtml(scanB.score)}/100</strong> &middot; ${issuesB.length} issue(s)</p>
                 </div>
             </div>
-            <div style="background: #f3eee3; padding: 15px; border-radius: 6px; text-align: center; margin-bottom: 20px;">
+            <div style="background: var(--paper-2); padding: 15px; border-radius: 6px; text-align: center; margin-bottom: 20px;">
                 <p style="margin: 0; font-size: 16px;">Net Score Change: <strong style="color: ${diffColor};">${scoreDiff > 0 ? '+' : ''}${scoreDiff} Points</strong></p>
             </div>
             <h4 style="color:#1a7f37; margin-bottom:8px;">Fixed issues (${fixed.length})</h4>
@@ -315,7 +315,7 @@ async function runScan() {
 
         const has = type => data.issues.some(i => i.type === type);
         const badge = (label, bad) => `
-            <span style="display:inline-flex; align-items:center; gap:6px; padding: 5px 10px; border-radius: 6px; border:2px solid #17130f; background: ${bad ? '#fff3cd' : '#d4edda'}; color: ${bad ? '#856404' : '#155724'}; font-size: 13px; font-weight: 500;">
+            <span style="display:inline-flex; align-items:center; gap:6px; padding: 5px 10px; border-radius: 6px; border:2px solid var(--ink); background: ${bad ? '#fff3cd' : '#d4edda'}; color: ${bad ? '#856404' : '#155724'}; font-size: 13px; font-weight: 500;">
                 ${label}: ${bad ? 'Issues Found' : 'Passed'}
             </span>`;
 
@@ -345,8 +345,8 @@ async function runScan() {
 
                 <div class="export-row" style="margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px;">
                     <button id="downloadJsonBtn" style="padding: 8px 14px; background: #2ea043; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">${qaIcon('braces')} Export JSON</button>
-                    <button id="downloadCsvBtn" style="padding: 8px 14px; background: #17130f; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">${qaIcon('table')} Export CSV</button>
-                    <button id="downloadPdfBtn" style="padding: 8px 14px; background: #17130f; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">${qaIcon('file-text')} Export PDF</button>
+                    <button id="downloadCsvBtn" style="padding: 8px 14px; background: var(--ink); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">${qaIcon('table')} Export CSV</button>
+                    <button id="downloadPdfBtn" style="padding: 8px 14px; background: var(--ink); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">${qaIcon('file-text')} Export PDF</button>
                     <button id="aiSummaryBtn" style="padding: 8px 14px; background: #8957e5; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">${qaIcon('sparkles')} AI Summary</button>
                 </div>
 
@@ -390,7 +390,7 @@ async function runScan() {
         loadingDiv.classList.add('hidden');
         resultsDiv.classList.remove('hidden');
         outputDiv.innerHTML = err && err.name === 'AbortError'
-            ? '<p style="color:#6b6455;">Scan cancelled. Enter a URL and run it again whenever you are ready.</p>'
+            ? '<p style="color:var(--muted);">Scan cancelled. Enter a URL and run it again whenever you are ready.</p>'
             : `<p style="color: #d1242f;">${escapeHtml(err.message || 'Failed to connect to the server.')}</p>`;
     } finally {
         scanBtn.disabled = false;

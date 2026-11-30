@@ -9,7 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script>document.documentElement.classList.add("js");</script>
-    <link rel="stylesheet" href="style.css?v=7">
+    <script>(function(){try{var t=localStorage.getItem("qa-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -40,11 +41,16 @@
 <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
 <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
 <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
 </svg>
     <!-- Top Navigation Bar -->
     <header class="navbar">
         <a class="logo" href="#audit" aria-label="QA Scout home"><span class="logo-mark">QA</span><span>QA <strong>Scout</strong></span></a>
-        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle menu"><svg class="ic m-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ic m-close" aria-hidden="true"><use href="#i-x"/></svg><span>Menu</span></button>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="ic icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic icon-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle menu"><svg class="ic m-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ic m-close" aria-hidden="true"><use href="#i-x"/></svg><span>Menu</span></button>
+        </div>
         <nav class="nav-links" id="mainNav">
             <a href="#audit" class="nav-tab active" data-target="audit-view">Website Audit</a>
             <a href="#dashboard" class="nav-tab" data-target="dashboard-view">Dashboard</a>
@@ -210,16 +216,16 @@
 
             <div id="history-view" class="view-panel hidden" style="text-align: left;">
                 <h2>Scan History</h2>
-                <p style="color: #6b6455; margin-bottom: 20px;">Review past audits and generated report scores stored locally.</p>
-                <div id="historyOutput" style="background: #fffdf8; padding: 20px; border-radius: 8px; border: 1px solid #17130f;">
-                    <p style="color: #6b6455;">No recent scan history found. Run your first audit to see it logged here!</p>
+                <p style="color: var(--muted); margin-bottom: 20px;">Review past audits and generated report scores stored locally.</p>
+                <div id="historyOutput" style="background: var(--paper); padding: 20px; border-radius: 8px; border: 1px solid var(--ink);">
+                    <p style="color: var(--muted);">No recent scan history found. Run your first audit to see it logged here!</p>
                 </div>
             </div>
 
             <!-- 3. Test Case Manager View -->
             <div id="testcases-view" class="view-panel hidden" style="text-align: left;">
                 <h2>Test Case Manager</h2>
-                <p style="color: #6b6455; margin-bottom: 20px;">Write test cases, mark them Pass or Fail, and track your pass rate. Let AI draft the test cases for you.</p>
+                <p style="color: var(--muted); margin-bottom: 20px;">Write test cases, mark them Pass or Fail, and track your pass rate. Let AI draft the test cases for you.</p>
 
                 <div class="panel-card" style="border-left: 3px solid #a371f7;">
                     <h3 class="inl"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> Generate test cases with AI</h3>
@@ -259,18 +265,18 @@
             <!-- 4. Scan Comparison View -->
             <div id="comparison-view" class="view-panel hidden" style="text-align: left;">
                 <h2>Scan Comparison (Before vs. After)</h2>
-                <p style="color: #6b6455; margin-bottom: 20px;">Select two past audits to evaluate score improvements and verify fixed issues.</p>
+                <p style="color: var(--muted); margin-bottom: 20px;">Select two past audits to evaluate score improvements and verify fixed issues.</p>
                 
-                <div style="background: #fffdf8; padding: 20px; border-radius: 8px; border: 1px solid #17130f; margin-bottom: 20px; display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+                <div style="background: var(--paper); padding: 20px; border-radius: 8px; border: 1px solid var(--ink); margin-bottom: 20px; display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
                     <div style="flex: 1; min-width: 200px;">
-                        <label style="display: block; color: #6b6455; margin-bottom: 5px; font-size: 13px;">Baseline Scan (Before):</label>
-                        <select id="compareScanA" style="width: 100%; padding: 8px; background: #f3eee3; color: #17130f; border: 1px solid #17130f; border-radius: 6px;">
+                        <label style="display: block; color: var(--muted); margin-bottom: 5px; font-size: 13px;">Baseline Scan (Before):</label>
+                        <select id="compareScanA" style="width: 100%; padding: 8px; background: var(--paper-2); color: var(--ink); border: 1px solid var(--ink); border-radius: 6px;">
                             <option value="">Load history first...</option>
                         </select>
                     </div>
                     <div style="flex: 1; min-width: 200px;">
-                        <label style="display: block; color: #6b6455; margin-bottom: 5px; font-size: 13px;">Recent Scan (After):</label>
-                        <select id="compareScanB" style="width: 100%; padding: 8px; background: #f3eee3; color: #17130f; border: 1px solid #17130f; border-radius: 6px;">
+                        <label style="display: block; color: var(--muted); margin-bottom: 5px; font-size: 13px;">Recent Scan (After):</label>
+                        <select id="compareScanB" style="width: 100%; padding: 8px; background: var(--paper-2); color: var(--ink); border: 1px solid var(--ink); border-radius: 6px;">
                             <option value="">Load history first...</option>
                         </select>
                     </div>
@@ -280,7 +286,7 @@
                 </div>
 
                 <div id="comparisonOutput">
-                    <p style="color: #6b6455;">Select two scans above and click compare to view progress metrics.</p>
+                    <p style="color: var(--muted);">Select two scans above and click compare to view progress metrics.</p>
                 </div>
             </div>
 
@@ -288,14 +294,14 @@
             <!-- Dashboard View -->
             <div id="dashboard-view" class="view-panel hidden" style="text-align: left;">
                 <h2>QA Dashboard</h2>
-                <p style="color: #6b6455; margin-bottom: 20px;">Overview of your scan scores, issue categories and bug progress.</p>
+                <p style="color: var(--muted); margin-bottom: 20px;">Overview of your scan scores, issue categories and bug progress.</p>
                 <div id="dashboardOutput"></div>
             </div>
 
             <!-- Performance View -->
             <div id="performance-view" class="view-panel hidden" style="text-align: left;">
                 <h2>Performance Analysis</h2>
-                <p style="color: #6b6455; margin-bottom: 20px;">Load time, page weight, requests, compression and caching for a past scan.</p>
+                <p style="color: var(--muted); margin-bottom: 20px;">Load time, page weight, requests, compression and caching for a past scan.</p>
                 <div class="panel-card">
                     <div class="field"><label for="perfScanSelect">Choose a scan</label><select id="perfScanSelect" class="qa-select"></select></div>
                 </div>
@@ -305,7 +311,7 @@
             <!-- Bug Tracker View -->
             <div id="bugs-view" class="view-panel hidden" style="text-align: left;">
                 <h2>Bug Tracker</h2>
-                <p style="color: #6b6455; margin-bottom: 20px;">Log bugs found during testing and track them from Open to Fixed. You can also log bugs straight from scan results.</p>
+                <p style="color: var(--muted); margin-bottom: 20px;">Log bugs found during testing and track them from Open to Fixed. You can also log bugs straight from scan results.</p>
                 <div class="panel-card">
                     <h3>Report a new bug</h3>
                     <div class="form-row">
@@ -327,7 +333,7 @@
             <!-- API Tester View -->
             <div id="apitester-view" class="view-panel hidden" style="text-align: left;">
                 <h2>API Tester</h2>
-                <p style="color: #6b6455; margin-bottom: 20px;">Send a request to a public API and check status code, response time and body.</p>
+                <p style="color: var(--muted); margin-bottom: 20px;">Send a request to a public API and check status code, response time and body.</p>
                 <div class="panel-card">
                     <div class="form-row">
                         <div class="field" style="max-width:120px;"><label for="apiMethod">Method</label>
@@ -351,25 +357,25 @@
             <!-- 5. Open Source & About View -->
             <div id="opensource-view" class="view-panel hidden" style="text-align: left;">
                 <h2>About QA Scout & Open Source</h2>
-                <p style="color: #6b6455; margin-bottom: 20px;">A lightweight, zero-paywall website quality engineering utility built for developers, QA interns, and small businesses.</p>
+                <p style="color: var(--muted); margin-bottom: 20px;">A lightweight, zero-paywall website quality engineering utility built for developers, QA interns, and small businesses.</p>
                 
-                <div style="background: #fffdf8; padding: 20px; border-radius: 8px; border: 1px solid #17130f; margin-bottom: 20px;">
-                    <h3 style="color: #17130f; margin-bottom: 12px; font-size: 16px;"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg> How to Use QA Scout in 3 Easy Steps</h3>
-                    <ol style="margin-left: 20px; color: #3a352c; font-size: 14px; line-height: 1.8;">
+                <div style="background: var(--paper); padding: 20px; border-radius: 8px; border: 1px solid var(--ink); margin-bottom: 20px;">
+                    <h3 style="color: var(--ink); margin-bottom: 12px; font-size: 16px;"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg> How to Use QA Scout in 3 Easy Steps</h3>
+                    <ol style="margin-left: 20px; color: var(--text-2); font-size: 14px; line-height: 1.8;">
                         <li><strong>Run Website Audit:</strong> Enter your public URL in the audit box to scan for broken links, security headers, SEO, and accessibility issues.</li>
                         <li><strong>Review & Export Reports:</strong> Check your overall score out of 100, read actionable fix instructions, and export structured reports as JSON or CSV.</li>
                         <li><strong>Track & Compare Progress:</strong> Monitor past audits in Scan History or evaluate score improvements side-by-side using the Scan Comparison tool.</li>
                     </ol>
                 </div>
 
-                <div style="background: #fffdf8; padding: 20px; border-radius: 8px; border: 1px solid #17130f; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                <div style="background: var(--paper); padding: 20px; border-radius: 8px; border: 1px solid var(--ink); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
                     <div>
                         <span style="display: inline-block; padding: 4px 10px; background: #238636; color: #17130f; border-radius: 4px; font-size: 12px; font-weight: 600; margin-right: 10px;">MIT License</span>
-                        <span style="color: #6b6455; font-size: 13px;">Built by Nethmi Kavindya (WhiteCoder QA Internship)</span>
+                        <span style="color: var(--muted); font-size: 13px;">Built by Nethmi Kavindya (WhiteCoder QA Internship)</span>
                     </div>
                     <div style="display: flex; gap: 15px;">
-                        <a href="mailto:nethmijayasingha3@gmail.com" style="color: #5b3fd1; text-decoration: none; font-weight: 600; font-size: 14px;"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Contact Creator</a>
-                        <a href="https://github.com/nethmikavi/QA-Scout-webtool" target="_blank" style="color: #5b3fd1; text-decoration: none; font-weight: 600; font-size: 14px;"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg> GitHub Repository</a>
+                        <a href="mailto:nethmijayasingha3@gmail.com" style="color: var(--link); text-decoration: none; font-weight: 600; font-size: 14px;"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Contact Creator</a>
+                        <a href="https://github.com/nethmikavi/QA-Scout-webtool" target="_blank" style="color: var(--link); text-decoration: none; font-weight: 600; font-size: 14px;"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg> GitHub Repository</a>
                     </div>
                 </div>
             </div>
@@ -379,8 +385,9 @@
 
     <footer class="site-footer">QA Scout · Built with <svg class="ic heart" aria-hidden="true"><use href="#i-heart"/></svg> by Nethmi Kavindya · <a href="#opensource">About &amp; Open Source</a></footer>
 
-    <script src="script.js?v=7"></script>
-    <script src="features.js?v=7"></script>
-    <script src="ui.js?v=7"></script>
+    <script src="theme.js?v=8"></script>
+    <script src="script.js?v=8"></script>
+    <script src="features.js?v=8"></script>
+    <script src="ui.js?v=8"></script>
 </body>
 </html>

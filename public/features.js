@@ -67,9 +67,9 @@
         const x = i => P + (n === 1 ? (W - 2 * P) / 2 : (i * (W - 2 * P)) / (n - 1));
         const y = s => P + ((100 - s) / 100) * (H - 2 * P);
         const line = points.map((p, i) => `${x(i)},${y(p.score)}`).join(' ');
-        const grid = [0, 50, 100].map(v => `<line x1="${P}" x2="${W - P}" y1="${y(v)}" y2="${y(v)}" stroke="#30363d" stroke-dasharray="4"/><text x="4" y="${y(v) + 4}" fill="#6b6455" font-size="11">${v}</text>`).join('');
-        const dots = points.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.score)}" r="4" fill="${scoreColor(p.score)}"/><text x="${x(i)}" y="${y(p.score) - 9}" fill="#3a352c" font-size="11" text-anchor="middle">${p.score}</text>`).join('');
-        return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto;" role="img" aria-label="Score trend chart">${grid}<polyline points="${line}" fill="none" stroke="#5b3fd1" stroke-width="2"/>${dots}</svg>`;
+        const grid = [0, 50, 100].map(v => `<line x1="${P}" x2="${W - P}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)" stroke-dasharray="4"/><text x="4" y="${y(v) + 4}" style="fill:var(--muted)" font-size="11">${v}</text>`).join('');
+        const dots = points.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.score)}" r="4" fill="${scoreColor(p.score)}"/><text x="${x(i)}" y="${y(p.score) - 9}" style="fill:var(--text-2)" font-size="11" text-anchor="middle">${p.score}</text>`).join('');
+        return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto;" role="img" aria-label="Score trend chart">${grid}<polyline points="${line}" fill="none" style="stroke:var(--accent)" stroke-width="2"/>${dots}</svg>`;
     }
 
     function renderDashboard() {
@@ -77,7 +77,7 @@
         if (!out) return;
         const h = getHistory();
         if (!h.length) {
-            out.innerHTML = '<div class="panel-card"><p style="color:#6b6455;">No data yet. Run a scan in the Website Audit tab and the dashboard will fill in.</p></div>';
+            out.innerHTML = '<div class="panel-card"><p style="color:var(--muted);">No data yet. Run a scan in the Website Audit tab and the dashboard will fill in.</p></div>';
             return;
         }
         const scores = h.map(r => r.score);
@@ -101,14 +101,14 @@
                 ${statCard('Best score', Math.max(...scores) + '/100', '#1a7f37')}
                 ${statCard('Latest score', latest.score + '/100', scoreColor(latest.score))}
                 ${statCard('Open bugs', openBugs, openBugs ? '#f0883e' : '#1a7f37')}
-                ${(() => { const t = testStats(getTests()); return statCard('Test pass rate', t.rate === null ? '—' : t.rate + '%', t.rate === null ? '#6b6455' : scoreColor(t.rate)); })()}
+                ${(() => { const t = testStats(getTests()); return statCard('Test pass rate', t.rate === null ? '—' : t.rate + '%', t.rate === null ? 'var(--muted)' : scoreColor(t.rate)); })()}
             </div>
             <div class="panel-card"><h3>Score trend (last ${trend.length} scans)</h3>${trendSvg(trend)}</div>
             <div class="stat-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-                <div class="panel-card" style="margin:0;"><h3>Issues by category (latest scan)</h3>${barRows(byType, k => typeColors[k] || '#6b6455')}</div>
-                <div class="panel-card" style="margin:0;"><h3>Issues by severity (latest scan)</h3>${barRows(bySev, k => SEV_COLOR[k] || '#6b6455')}</div>
+                <div class="panel-card" style="margin:0;"><h3>Issues by category (latest scan)</h3>${barRows(byType, k => typeColors[k] || 'var(--muted)')}</div>
+                <div class="panel-card" style="margin:0;"><h3>Issues by severity (latest scan)</h3>${barRows(bySev, k => SEV_COLOR[k] || 'var(--muted)')}</div>
             </div>
-            <p style="color:#6b6455; font-size:13px; margin-top:12px;">Latest scan: ${escapeHtml(latest.url)}</p>`;
+            <p style="color:var(--muted); font-size:13px; margin-top:12px;">Latest scan: ${escapeHtml(latest.url)}</p>`;
     }
 
     /* ---------- Performance ---------- */
@@ -117,7 +117,7 @@
 
     function perfCard(label, display, rating, hint) {
         return `<div class="stat"><span>${label}</span><strong style="color:${RATE_COLOR[rating]}">${display}</strong>
-            <div style="font-size:11px; color:#6b6455; margin-top:4px;">${hint}</div></div>`;
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">${hint}</div></div>`;
     }
 
     function renderPerfDetails() {
@@ -126,7 +126,7 @@
         const scan = getHistory()[parseInt(sel.value, 10)];
         const m = scan && scan.performance;
         if (!m) {
-            out.innerHTML = '<div class="panel-card"><p style="color:#6b6455;">No performance data. Run a new scan in the Website Audit tab.</p></div>';
+            out.innerHTML = '<div class="panel-card"><p style="color:var(--muted);">No performance data. Run a new scan in the Website Audit tab.</p></div>';
             return;
         }
         const perfIssues = (scan.issues || []).filter(i => i.type === 'Performance');
@@ -170,22 +170,22 @@
         const filter = $('bugFilter').value;
         const bugs = getBugs().filter(b => filter === 'All' || b.status === filter);
         if (!bugs.length) {
-            list.innerHTML = '<p style="color:#6b6455;">No bugs to show.</p>';
+            list.innerHTML = '<p style="color:var(--muted);">No bugs to show.</p>';
             return;
         }
         list.innerHTML = bugs.map(b => `
             <div class="bug-item ${b.status === 'Fixed' ? 'fixed' : ''}">
                 <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center;">
-                    <strong style="color:#17130f; word-break:break-word;">${escapeHtml(b.title)}</strong>
-                    <span class="pill" style="background:${SEV_COLOR[b.severity] || '#6b6455'}; color:#0d1117;">${escapeHtml(b.severity)}</span>
+                    <strong style="color:var(--ink); word-break:break-word;">${escapeHtml(b.title)}</strong>
+                    <span class="pill" style="background:${SEV_COLOR[b.severity] || 'var(--muted)'}; color:#0d1117;">${escapeHtml(b.severity)}</span>
                 </div>
-                ${b.notes ? `<p style="white-space:pre-wrap; font-size:13px; color:#6b6455; margin:8px 0; word-break:break-word;">${escapeHtml(b.notes)}</p>` : ''}
+                ${b.notes ? `<p style="white-space:pre-wrap; font-size:13px; color:var(--muted); margin:8px 0; word-break:break-word;">${escapeHtml(b.notes)}</p>` : ''}
                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                     <select class="qa-select bug-status" data-id="${b.id}" style="width:auto;">
                         ${['Open', 'In Progress', 'Fixed'].map(s => `<option ${s === b.status ? 'selected' : ''}>${s}</option>`).join('')}
                     </select>
                     <button class="btn-small bug-del" data-id="${b.id}">Delete</button>
-                    <span style="font-size:12px; color:#6e7681;">${escapeHtml(new Date(b.created).toLocaleString())}</span>
+                    <span style="font-size:12px; color:var(--muted);">${escapeHtml(new Date(b.created).toLocaleString())}</span>
                 </div>
             </div>`).join('');
     }
@@ -245,7 +245,7 @@
             }
 
             btn.disabled = true;
-            out.innerHTML = '<p style="color:#6b6455;">Sending request...</p>';
+            out.innerHTML = '<p style="color:var(--muted);">Sending request...</p>';
             try {
                 const resp = await fetch('/api/test-api', {
                     method: 'POST',
@@ -267,8 +267,8 @@
                 }
                 const statusColor = d.status < 300 ? '#1a7f37' : d.status < 400 ? '#b7791f' : '#d1242f';
                 const checks = d.checks.length
-                    ? d.checks.map(c => `<div style="margin-bottom:6px;">${c.passed ? '<span style="color:#1a7f37">' + qaIcon('check-circle') + '</span>' : '<span style="color:#d1242f">' + qaIcon('x-circle') + '</span>'} ${escapeHtml(c.name)} <span style="color:#6b6455;">${escapeHtml(c.detail)}</span></div>`).join('')
-                    : '<p style="color:#6b6455;">No assertions set.</p>';
+                    ? d.checks.map(c => `<div style="margin-bottom:6px;">${c.passed ? '<span style="color:#1a7f37">' + qaIcon('check-circle') + '</span>' : '<span style="color:#d1242f">' + qaIcon('x-circle') + '</span>'} ${escapeHtml(c.name)} <span style="color:var(--muted);">${escapeHtml(c.detail)}</span></div>`).join('')
+                    : '<p style="color:var(--muted);">No assertions set.</p>';
                 const hdrs = Object.entries(d.headers || {}).map(([k, v]) => `${k}: ${v}`).join('\n');
                 out.innerHTML = `
                     <div class="stat-grid">
@@ -422,11 +422,11 @@
         const sm = r.data.summary || {};
         const fixes = Array.isArray(sm.topFixes) ? sm.topFixes : [];
         box.innerHTML = `<div class="ai-box">
-            <strong style="color:#17130f;">${qaIcon('sparkles')} AI Summary</strong>
+            <strong style="color:var(--ink);">${qaIcon('sparkles')} AI Summary</strong>
             <p style="margin:8px 0;">${escapeHtml(sm.overview)}</p>
-            ${fixes.length ? '<h4>Fix these first</h4>' + fixes.map((f, i) => `<p style="margin:6px 0;"><strong>${i + 1}. ${escapeHtml(f.title)}</strong><br><span style="color:#6b6455;">Why:</span> ${escapeHtml(f.why)}<br><span style="color:#6b6455;">How:</span> ${escapeHtml(f.how)}</p>`).join('') : ''}
+            ${fixes.length ? '<h4>Fix these first</h4>' + fixes.map((f, i) => `<p style="margin:6px 0;"><strong>${i + 1}. ${escapeHtml(f.title)}</strong><br><span style="color:var(--muted);">Why:</span> ${escapeHtml(f.why)}<br><span style="color:var(--muted);">How:</span> ${escapeHtml(f.how)}</p>`).join('') : ''}
             ${sm.positives ? `<h4>What is already good</h4><p style="margin:4px 0;">${escapeHtml(sm.positives)}</p>` : ''}
-            <small style="color:#6e7681;">AI-generated advice. Always verify before changing production.</small></div>`;
+            <small style="color:var(--muted);">AI-generated advice. Always verify before changing production.</small></div>`;
     }
 
     async function aiFix(issue, url, box, btn) {
@@ -471,30 +471,30 @@
                 ${statCard('Total', st.total)}
                 ${statCard('Passed', st.pass, '#1a7f37')}
                 ${statCard('Failed', st.fail, st.fail ? '#d1242f' : '#fff')}
-                ${statCard('Not run', st.notRun, '#6b6455')}
-                ${statCard('Pass rate', st.rate === null ? '—' : st.rate + '%', st.rate === null ? '#6b6455' : scoreColor(st.rate))}
+                ${statCard('Not run', st.notRun, 'var(--muted)')}
+                ${statCard('Pass rate', st.rate === null ? '—' : st.rate + '%', st.rate === null ? 'var(--muted)' : scoreColor(st.rate))}
             </div>
             <div class="progress"><div style="width:${st.total ? Math.round((st.pass / st.total) * 100) : 0}%"></div></div>` : '';
 
         const filter = $('tcFilter').value;
         const shown = all.filter(t => filter === 'All' || t.status === filter);
         if (!shown.length) {
-            listEl.innerHTML = `<p style="color:#6b6455;">${all.length ? 'No test cases match this filter.' : 'No test cases yet. Generate some with AI or add one manually.'}</p>`;
+            listEl.innerHTML = `<p style="color:var(--muted);">${all.length ? 'No test cases match this filter.' : 'No test cases yet. Generate some with AI or add one manually.'}</p>`;
             return;
         }
         const prColor = { High: '#d1242f', Medium: '#b7791f', Low: '#5b3fd1' };
         listEl.innerHTML = shown.map(t => `
             <div class="tc-case ${t.status === 'Pass' ? 'pass' : t.status === 'Fail' ? 'fail' : ''}">
                 <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center;">
-                    <strong style="color:#17130f; word-break:break-word;">${escapeHtml(t.id)} &middot; ${escapeHtml(t.title)}</strong>
+                    <strong style="color:var(--ink); word-break:break-word;">${escapeHtml(t.id)} &middot; ${escapeHtml(t.title)}</strong>
                     <span>
                         ${t.source === 'AI' ? '<span class="pill" style="background:#8957e5; color:#fff;">' + qaIcon('sparkles') + ' AI</span> ' : ''}
-                        <span class="pill" style="background:#30363d; color:#3a352c;">${escapeHtml(t.type)}</span>
-                        <span class="pill" style="background:${prColor[t.priority] || '#6b6455'}; color:#0d1117;">${escapeHtml(t.priority)}</span>
+                        <span class="pill" style="background:var(--paper-2); color:var(--text-2); border:1px solid var(--line);">${escapeHtml(t.type)}</span>
+                        <span class="pill" style="background:${prColor[t.priority] || 'var(--muted)'}; color:#0d1117;">${escapeHtml(t.priority)}</span>
                     </span>
                 </div>
                 ${t.steps && t.steps.length ? `<ol>${t.steps.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ol>` : ''}
-                ${t.expected ? `<p style="font-size:13px; color:#6b6455; margin:4px 0 8px;"><strong style="color:#3a352c;">Expected:</strong> ${escapeHtml(t.expected)}</p>` : ''}
+                ${t.expected ? `<p style="font-size:13px; color:var(--muted); margin:4px 0 8px;"><strong style="color:var(--text-2);">Expected:</strong> ${escapeHtml(t.expected)}</p>` : ''}
                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                     <select class="qa-select tc-status" data-id="${escapeHtml(t.id)}" style="width:auto;">
                         ${['Not Run', 'Pass', 'Fail'].map(x => `<option ${x === t.status ? 'selected' : ''}>${x}</option>`).join('')}
@@ -526,7 +526,7 @@
             if (feature.length < 5) { msg.style.color = '#d1242f'; msg.textContent = 'Please describe the feature first.'; return; }
             const btn = $('aiGenBtn');
             btn.disabled = true; btn.innerHTML = qaIcon('loader', 'spin') + ' Generating...';
-            msg.style.color = '#6b6455'; msg.textContent = 'This can take a few seconds.';
+            msg.style.color = 'var(--muted)'; msg.textContent = 'This can take a few seconds.';
             const r = await aiPost('/api/ai/testcases', { feature, count: $('aiCount').value });
             btn.disabled = false; btn.innerHTML = qaIcon('sparkles') + ' Generate with AI';
             if (!r.ok) { msg.style.color = '#d1242f'; msg.textContent = r.error; return; }
